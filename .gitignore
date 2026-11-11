@@ -1,0 +1,8 @@
+docs
+.idea
+mcp-server-v*
+logs
+.agents
+.codex
+target
+tmp

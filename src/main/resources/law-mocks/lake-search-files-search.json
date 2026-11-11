@@ -1,0 +1,223 @@
+{
+  "total": 27,
+  "page_num": 1,
+  "page_size": 27,
+  "files": [
+    {
+      "id": "mock-listed-company-state-owned-equity-supervision",
+      "name": "上市公司国有股权监督管理办法.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 234136,
+      "create_time": "1785374269000"
+    },
+    {
+      "id": "mock-enterprise-state-owned-assets-transaction-supervision",
+      "name": "企业国有资产交易监督管理办法.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 213278,
+      "create_time": "1785384950000"
+    },
+    {
+      "id": "mock-prc-enterprise-state-owned-assets-law",
+      "name": "中华人民共和国企业国有资产法.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 254315,
+      "create_time": "1785385083000"
+    },
+    {
+      "id": "mock-securities-company-internal-control-guidelines",
+      "name": "证券公司内部控制指引.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 393123,
+      "create_time": "1785463406290"
+    },
+    {
+      "id": "mock-securities-company-governance-guidelines",
+      "name": "证券公司治理准则.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 439105,
+      "create_time": "1785463362052"
+    },
+    {
+      "id": "mock-securities-company-supervision-regulations",
+      "name": "证券公司监督管理条例.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 361269,
+      "create_time": "1785463243048"
+    },
+    {
+      "id": "mock-prc-securities-law",
+      "name": "中华人民共和国证券法.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 418938,
+      "create_time": "1785463192035"
+    },
+    {
+      "id": "mock-enterprise-state-owned-assets-supervision-interim-regulations",
+      "name": "企业国有资产监督管理暂行条例.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 340324,
+      "create_time": "1785743126373"
+    },
+    {
+      "id": "mock-sse-listed-company-agreement-transfer-guidelines",
+      "name": "上海证券交易所上市公司协议转让业务办理指引.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 253450,
+      "create_time": "1785743088193"
+    },
+    {
+      "id": "mock-listed-company-takeover-measures",
+      "name": "上市公司收购管理办法.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 324205,
+      "create_time": "1785743053903"
+    },
+    {
+      "id": "mock-securities-investment-fund-management-company-governance-guidelines",
+      "name": "证券投资基金管理公司治理准则.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 150641,
+      "create_time": "1785744292142"
+    },
+    {
+      "id": "mock-securities-company-and-fund-management-company-compliance-measures",
+      "name": "证券公司和证券投资基金管理公司合规管理办法.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 230306,
+      "create_time": "1785744351023"
+    },
+    {
+      "id": "mock-securities-company-proprietary-trading-guidelines",
+      "name": "证券公司证券自营业务指引.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 278964,
+      "create_time": "1785744444887"
+    },
+    {
+      "id": "mock-prc-company-law",
+      "name": "中华人民共和国公司法.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 781207,
+      "create_time": "1785745744965"
+    },
+    {
+      "id": "mock-securities-company-proprietary-investment-scope-provisions",
+      "name": "关于证券公司证券自营业务投资范围及有关事项的规定.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 378962,
+      "create_time": "1785745746900"
+    },
+    {
+      "id": "mock-szse-listed-company-disciplinary-action-standards",
+      "name": "深圳证券交易所上市公司自律监管指引第12号——纪律处分实施标准.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 232707,
+      "create_time": "1786365002376"
+    },
+    {
+      "id": "mock-sse-listed-company-disciplinary-action-standards",
+      "name": "上海证券交易所上市公司自律监管指引第10号——纪律处分实施标准.docx",
+      "type": "docx",
+      "status": "SUCCESS",
+      "size": 41547,
+      "create_time": "1786364659403"
+    },
+    {
+      "id": "mock-szse-regulatory-disciplinary-measures-2023",
+      "name": "深圳证券交易所自律监管措施和纪律处分实施办法（2023年修订）.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 275138,
+      "create_time": "1786363911559"
+    },
+    {
+      "id": "mock-sse-disciplinary-regulatory-measures-2023",
+      "name": "上海证券交易所纪律处分和监管措施实施办法（2023年修订）.docx",
+      "type": "docx",
+      "status": "SUCCESS",
+      "size": 45560,
+      "create_time": "1786364206405"
+    },
+    {
+      "id": "mock-sse-disciplinary-action-standards-2023",
+      "name": "上海证券交易所纪律处分实施标准（2023年修订）.docx",
+      "type": "docx",
+      "status": "SUCCESS",
+      "size": 45560,
+      "create_time": "1786364206405"
+    },
+    {
+      "id": "mock-securities-asset-securitization-business-rules",
+      "name": "证券公司及基金管理公司子公司资产证券化业务管理规定.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 147373,
+      "create_time": "1786515674571"
+    },
+    {
+      "id": "mock-securities-asset-securitization-disclosure-guidelines",
+      "name": "证券公司及基金管理公司子公司资产证券化业务信息披露指引.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 104007,
+      "create_time": "1786515792724"
+    },
+    {
+      "id": "mock-szse-stock-listing-rules",
+      "name": "深圳证券交易所股票上市规则.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 730466,
+      "create_time": "1786517770927"
+    },
+    {
+      "id": "mock-szse-listed-company-transactions-related-transactions-guideline-7",
+      "name": "深圳证券交易所上市公司自律监管指引第7号——交易与关联交易.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 278182,
+      "create_time": "1786517979069"
+    },
+    {
+      "id": "mock-sse-stock-listing-rules",
+      "name": "上海证券交易所股票上市规则.docx",
+      "type": "docx",
+      "status": "SUCCESS",
+      "size": 175143,
+      "create_time": "1786518193768"
+    },
+    {
+      "id": "mock-listed-company-fund-transactions-and-guarantees-guideline-8",
+      "name": "上市公司监管指引第8 号——上市公司资金往来、对外担保的监管要求.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 166811,
+      "create_time": "1785746121646"
+    },
+    {
+      "id": "mock-listed-company-information-disclosure-measures",
+      "name": "上市公司信息披露管理办法.pdf",
+      "type": "pdf",
+      "status": "SUCCESS",
+      "size": 303638,
+      "create_time": "1785746164126"
+    }
+  ]
+}
