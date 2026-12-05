@@ -14,7 +14,8 @@ import static org.mockito.Mockito.when;
 
 class OpsMcpControllerTest {
     private final OpsSshService ssh = mock(OpsSshService.class);
-    private final OpsMcpController controller = new OpsMcpController(ssh, "test-secret");
+    private final OpsApprovalVerifier approvals = mock(OpsApprovalVerifier.class);
+    private final OpsMcpController controller = new OpsMcpController(ssh, approvals, "test-secret");
 
     @Test
     void requiresAuthorizationAndRejectsShellMetacharacters() {
@@ -27,14 +28,19 @@ class OpsMcpControllerTest {
     }
 
     @Test
-    void dispatchesOneServiceWithMultipleValidatedNodesAndAnApprovalId() {
+    void dispatchesOneServiceWithMultipleValidatedNodesAndAnApprovalId() throws Exception {
         var approval = UUID.randomUUID();
         var nodes = List.of("192.0.2.4", "192.0.2.5");
+        var request = rpc("restart_service", Map.of("service", "acs", "nodes", nodes, "approval_id", approval.toString()));
+        var denied = (Map<?, ?>) controller.rpc("Bearer test-secret", request).getBody();
+        assertThat(((Map<?, ?>) denied.get("result")).get("isError")).isEqualTo(true);
+        verifyNoInteractions(ssh);
+
+        when(approvals.permits(approval, "acs", nodes)).thenReturn(true);
         when(ssh.run("acs", nodes, approval, true)).thenReturn(List.of(
                 new OpsSshService.NodeResult(nodes.get(0), "RESTARTED", ""),
                 new OpsSshService.NodeResult(nodes.get(1), "BUSY", "")));
-        var result = controller.rpc("Bearer test-secret",
-                rpc("restart_service", Map.of("service", "acs", "nodes", nodes, "approval_id", approval.toString())));
+        var result = controller.rpc("Bearer test-secret", request);
         assertThat(result.getStatusCode().value()).isEqualTo(200);
         assertThat(result.getBody()).isInstanceOfSatisfying(Map.class, body -> assertThat(body).containsKey("result"));
         verify(ssh).run("acs", nodes, approval, true);

@@ -471,4 +471,6 @@ legal-basis-search:
 
 服务名使用小写 Linux 账号名。每次调用接受 1 至 16 个去重后的 IPv4 地址，全局同时最多执行四个节点。SSH 使用专用私钥与已验证的 `known_hosts`，连接或执行结果不明确时返回 `UNKNOWN`。已发起过的审批编号和节点组合不会重复重启。
 
-通过 `OPS_MCP_TOKEN`、`OPS_SSH_IDENTITY`、`OPS_SSH_KNOWN_HOSTS`、`OPS_LEDGER` 环境变量部署，客户端使用 `Authorization: Bearer <token>`。运维工具供 MateClaw 审批后的后台调用。完整编译和部署见相邻 MateClaw 项目的 `scripts/ops/README.md`。
+通过 `OPS_MCP_TOKEN`、`OPS_SSH_IDENTITY`、`OPS_SSH_KNOWN_HOSTS`、`OPS_LEDGER` 环境变量部署，客户端使用 `Authorization: Bearer <token>`。员工通过 MateClaw 原生外部 MCP 连接调用工具。
+
+重启前，MCP 向 `OPS_APPROVAL_VERIFICATION_URL` 发送 JSON `{approvalId, service, nodes}`，并在 `X-Ops-Approval-Key` 请求头中携带 `OPS_APPROVAL_VERIFICATION_KEY`。校验服务返回 HTTP 204 后才能执行重启。状态查询只需 MCP 连接凭据。完整编译和部署见相邻 MateClaw 项目的 `scripts/ops/README.md`。

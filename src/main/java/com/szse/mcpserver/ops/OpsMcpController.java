@@ -27,10 +27,13 @@ public class OpsMcpController {
 
     private final ObjectMapper json = new ObjectMapper();
     private final OpsSshService ssh;
+    private final OpsApprovalVerifier approvals;
     private final String token;
 
-    public OpsMcpController(OpsSshService ssh, @Value("${ops.mcp.token:}") String token) {
+    public OpsMcpController(OpsSshService ssh, OpsApprovalVerifier approvals,
+                            @Value("${ops.mcp.token:}") String token) {
         this.ssh = ssh;
+        this.approvals = approvals;
         this.token = token;
     }
 
@@ -63,6 +66,9 @@ public class OpsMcpController {
             return ResponseEntity.ok(Map.of("jsonrpc", "2.0", "id", id, "result", result));
         } catch (IllegalArgumentException e) {
             return error(id, -32602, "Invalid operation arguments");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return error(id, -32603, "Operation result unavailable");
         } catch (Exception e) {
             return error(id, -32603, "Operation result unavailable");
         }
@@ -82,6 +88,10 @@ public class OpsMcpController {
         }
         List<String> nodes = rawNodes.stream().map(String.class::cast).toList();
         UUID approval = restart ? UUID.fromString(Objects.toString(args.get("approval_id"), "")) : null;
+        if (restart && !approvals.permits(approval, service, nodes)) {
+            return Map.of("isError", true, "content", List.of(Map.of("type", "text", "text",
+                    "Restart denied: approval is missing, inactive, or does not cover the requested nodes.")));
+        }
         var data = Map.of("service", service, "nodes", ssh.run(service, nodes, approval, restart));
         return Map.of("structuredContent", data, "isError", false,
                 "content", List.of(Map.of("type", "text", "text", json.writeValueAsString(data))));
