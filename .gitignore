@@ -6,3 +6,4 @@ logs
 .codex
 target
 tmp
+/data/inspection-mock/
