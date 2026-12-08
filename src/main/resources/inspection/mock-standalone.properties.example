@@ -1,0 +1,17 @@
+# Fresh environment: copy to config/inspection.properties on the target server.
+inspection.enabled=true
+inspection.api-version=4
+inspection.mode=MOCK
+inspection.service-token=${OPS_INSPECTION_SERVICE_TOKEN}
+inspection.task-id-format=SHORT_10
+inspection.max-recipients=20
+inspection.jdbc-url=jdbc:h2:file:./data/inspection
+inspection.jdbc-username=sa
+inspection.jdbc-password=
+inspection.initialize-mock-schema=true
+inspection.timezone=Asia/Shanghai
+inspection.mock.cron-dialect=SPRING_6
+inspection.mock.completion-delay-seconds=30
+inspection.mock.outcome=COMPLETED
+inspection.mock.create-behavior=ACCEPT
+inspection.mock.transient-query-errors=0

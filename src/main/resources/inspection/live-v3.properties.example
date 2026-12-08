@@ -1,0 +1,56 @@
+# Template only. Do not enable LIVE until actual backend/DDL contracts are verified.
+inspection.enabled=true
+inspection.api-version=3
+inspection.mode=LIVE
+inspection.scope-id=inspection-local
+inspection.catalog-tool-enabled=true
+inspection.task-id-format=SHORT_10
+inspection.service-token=${OPS_INSPECTION_SERVICE_TOKEN}
+inspection.public-key-pem=${OPS_INSPECTION_PUBLIC_KEY}
+inspection.subjects[0].subject=1
+inspection.subjects[0].business-user-id=y00588523
+inspection.knowledge.base-url=${OPS_WIKI_BASE_URL}
+inspection.knowledge.workspace-id=${OPS_WIKI_WORKSPACE_ID}
+inspection.knowledge.authorization=${OPS_WIKI_AUTHORIZATION}
+inspection.modules.provider=MATECLAW_WIKI_EXCEL
+inspection.modules.kb-name=\u667a\u80fd\u8fd0\u7ef4-\u5de1\u68c0\u6a21\u5757
+inspection.modules.kb-id=${OPS_MODULES_KB_ID}
+inspection.modules.raw-id=${OPS_MODULES_RAW_ID}
+inspection.modules.sheet=Sheet1
+inspection.profile.provider=MATECLAW_WIKI_EXCEL
+inspection.profile.kb-name=\u667a\u80fd\u8fd0\u7ef4-\u7528\u6237\u4fe1\u606f
+inspection.profile.kb-id=${OPS_PROFILE_KB_ID}
+inspection.profile.raw-id=${OPS_PROFILE_RAW_ID}
+inspection.profile.sheet=users
+inspection.profile.user-id-column=user_id
+inspection.profile.emails-column=emails
+# Leave false until the actual contracts have been checked.
+inspection.legacy.contract-verified=false
+inspection.legacy.multi-recipient-verified=false
+inspection.legacy.query-supports-client-id=false
+inspection.legacy.query-ownership-verified=false
+inspection.legacy.schedule-contract-verified=false
+inspection.legacy.base-url=${OPS_BACKEND_BASE_URL}
+inspection.legacy.authorization=${OPS_BACKEND_AUTHORIZATION:}
+inspection.legacy.recipient-field=REPLACE_WITH_VERIFIED_FIELD
+inspection.legacy.recipient-encoding=ARRAY
+inspection.legacy.success-field=REPLACE_WITH_VERIFIED_FIELD
+inspection.legacy.success-value=REPLACE_WITH_VERIFIED_VALUE
+inspection.legacy.task-status-field=REPLACE_WITH_VERIFIED_PATH
+# Either verify backend user filtering, or configure a verified owner field to compare.
+inspection.legacy.task-owner-field=
+# Allowed result output keys: result, summary, anomalies, report_url, failure_reason, delivery_status.
+inspection.legacy.result-fields.summary=summary
+inspection.legacy.result-fields.result=result
+# Exact backend values; use indexed properties if values differ from defaults.
+inspection.legacy.completed-statuses[0]=COMPLETED
+inspection.legacy.failed-statuses[0]=FAILED
+# SPRING_6 or UNIX_5; use the actual original scheduler dialect.
+inspection.legacy.cron-dialect=REPLACE_WITH_VERIFIED_DIALECT
+inspection.legacy.schedule-initial-status=REPLACE_WITH_VERIFIED_STATUS
+inspection.legacy.schedule-recipient-column=REPLACE_WITH_VERIFIED_COLUMN
+inspection.legacy.jdbc-url=${OPS_SCHEDULE_JDBC_URL}
+inspection.legacy.jdbc-username=${OPS_SCHEDULE_JDBC_USERNAME}
+inspection.legacy.jdbc-password=${OPS_SCHEDULE_JDBC_PASSWORD}
+inspection.legacy.jdbc-driver=${OPS_SCHEDULE_JDBC_DRIVER}
+# No inspection.jdbc-url or local submission ledger is required in LIVE V3.

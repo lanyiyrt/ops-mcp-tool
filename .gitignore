@@ -1,4 +1,3 @@
-docs
 .idea
 mcp-server-v*
 logs
@@ -7,3 +6,9 @@ logs
 target
 tmp
 /data/inspection-mock/
+/data/inspection-mock-v2/
+/data/inspection-v1-backup/
+
+/data/inspection-mock-v3/
+
+/data/inspection-mock-v31/

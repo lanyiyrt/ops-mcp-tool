@@ -15,9 +15,57 @@
     <description>mcpserver</description>
     <properties>
         <java.version>21</java.version>
+        <inspection.artifact-name>mcpserver-inspection-v31</inspection.artifact-name>
         <tika.version>3.3.2</tika.version>
     </properties>
     <dependencies>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.5.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-compress</artifactId>
+            <version>1.28.0</version>
+        </dependency>
+        <!-- Same SDK as the MateClaw client, used only to exercise the wire contract. -->
+        <dependency>
+            <groupId>io.modelcontextprotocol.sdk</groupId>
+            <artifactId>mcp</artifactId>
+            <version>0.18.3</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.zaxxer</groupId>
+            <artifactId>HikariCP</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.12.6</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
@@ -101,6 +149,7 @@
     </dependencies>
 
     <build>
+        <finalName>${inspection.artifact-name}</finalName>
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
@@ -117,8 +166,53 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.szse.mcpserver.McpserverApplication</mainClass>
+                </configuration>
             </plugin>
         </plugins>
     </build>
 
+    <profiles>
+        <!-- Independent inspection deployment; default multi-tool application is unchanged. -->
+        <profile>
+            <id>inspection-standalone</id>
+            <build>
+                <directory>${project.basedir}/target/inspection-standalone</directory>
+                <finalName>ops-inspection-mcp</finalName>
+                <resources>
+                    <resource>
+                        <directory>src/main/resources</directory>
+                        <includes>
+                            <include>inspection/db/h2-mock-v3.sql</include>
+                            <include>inspection/mock-standalone.properties.example</include>
+                            <include>inspection/live-v31.properties.example</include>
+                        </includes>
+                    </resource>
+                </resources>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-jar-plugin</artifactId>
+                        <configuration>
+                            <includes>
+                                <include>com/szse/mcpserver/inspection/**</include>
+                                <include>com/szse/mcpserver/config/TraceIdFilter.class</include>
+                                <include>inspection/db/h2-mock-v3.sql</include>
+                                <include>inspection/mock-standalone.properties.example</include>
+                                <include>inspection/live-v31.properties.example</include>
+                            </includes>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.springframework.boot</groupId>
+                        <artifactId>spring-boot-maven-plugin</artifactId>
+                        <configuration>
+                            <mainClass>com.szse.mcpserver.inspection.InspectionServerLauncher</mainClass>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
